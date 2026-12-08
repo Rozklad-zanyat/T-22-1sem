@@ -694,26 +694,25 @@
             }
 
             function highlightSchedule(replacements) {
-                const scheduleRows = document.querySelectorAll('.text-schedule-table tbody tr');
-                document.querySelectorAll('.text-schedule-table td.replacement-highlight').forEach(c => {
-                    c.classList.remove('replacement-highlight');
-                });
+    const scheduleRows = document.querySelectorAll('.text-schedule-table tbody tr');
+    document.querySelectorAll('.text-schedule-table td.replacement-highlight').forEach(c => {
+        c.classList.remove('replacement-highlight');
+    });
 
-                replacements.forEach(r => {
-                    const dayCol = getDayColumnFromDate(r.date);
-                    const pairMatch = String(r.pair || '').match(/\d+/);
-                    if (dayCol === -1 || !pairMatch) return;
-                    const pairNum = parseInt(pairMatch[0], 10);
-                    if (pairNum < 1 || pairNum > scheduleRows.length) return;
-                    const cell = scheduleRows[pairNum - 1].cells[dayCol];
-                    if (!cell) return;
-                    cell.classList.add('replacement-highlight');
-                    const cellText = cell.textContent.trim();
-                    if (cellText.includes('- - -') && r.subject) {
-                        cell.innerHTML = `<div class="replacement-subject-text">${escapeHtml(r.subject)}</div>`;
-                    }
-                });
-            }
+    replacements.forEach(r => {
+        const dayCol = getDayColumnFromDate(r.date);
+        const pairMatch = String(r.pair || '').match(/\d+/);
+        if (dayCol === -1 || !pairMatch) return;
+        const pairNum = parseInt(pairMatch[0], 10);
+        if (pairNum < 1 || pairNum > scheduleRows.length) return;
+        const cell = scheduleRows[pairNum - 1].cells[dayCol];
+        if (!cell) return;
+
+        // Лише додаємо клас — бейдж "заміна" з'являється через CSS ::after.
+        // Порожня клітинка («- - -») залишається як є, назва предмета не підміняється.
+        cell.classList.add('replacement-highlight');
+    });
+}
 
             function escapeHtml(str) {
                 return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
