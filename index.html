@@ -7,354 +7,120 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         :root {
-            --bg-light: #f8f9fa;
-            --bg-white: #ffffff;
-            --bg-card: #ffffff;
-            --primary-green: #2e7d32;
-            --secondary-green: #1b5e20;
-            --light-green: #4caf50;
-            --pale-green: #e8f5e9;
-            --text-dark: #212121;
-            --text-medium: #424242;
-            --text-light: #757575;
-            --border-light: #e0e0e0;
-            --border-medium: #bdbdbd;
-            --shadow-light: rgba(0, 0, 0, 0.08);
-            --shadow-medium: rgba(0, 0, 0, 0.12);
-            --danger: #c62828;
-            --danger-bg: #ffebee;
+            --bg-light: #f8f9fa; --bg-white: #ffffff; --bg-card: #ffffff;
+            --primary-green: #2e7d32; --secondary-green: #1b5e20;
+            --light-green: #4caf50; --pale-green: #e8f5e9;
+            --text-dark: #212121; --text-medium: #424242; --text-light: #757575;
+            --border-light: #e0e0e0; --border-medium: #bdbdbd;
+            --shadow-light: rgba(0,0,0,0.08); --shadow-medium: rgba(0,0,0,0.12);
+            --danger: #c62828; --danger-bg: #ffebee;
         }
-        
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
+        * { box-sizing: border-box; margin: 0; padding: 0;
             font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
-            -webkit-tap-highlight-color: transparent;
-        }
-        
-        body {
-            background-color: var(--bg-light);
-            color: var(--text-dark);
-            line-height: 1.5;
-            font-size: 15px;
-            padding: 8px;
-            -webkit-font-smoothing: antialiased;
-        }
-        
+            -webkit-tap-highlight-color: transparent; }
+        body { background-color: var(--bg-light); color: var(--text-dark); line-height: 1.5;
+            font-size: 15px; padding: 8px; -webkit-font-smoothing: antialiased; }
         .container { max-width: 100%; margin: 0 auto; }
-        
-        header {
-            background: linear-gradient(145deg, #ffffff, var(--pale-green));
-            padding: 10px 8px;
-            border-radius: 16px;
-            margin-bottom: 6px;
-            box-shadow: 0 6px 16px var(--shadow-light);
-            position: sticky;
-            top: 10px;
-            z-index: 100;
-            border: 1px solid var(--border-light);
-            text-align: center;
-        }
-        
+        header { background: linear-gradient(145deg, #ffffff, var(--pale-green));
+            padding: 10px 8px; border-radius: 16px; margin-bottom: 6px;
+            box-shadow: 0 6px 16px var(--shadow-light); position: sticky;
+            top: 10px; z-index: 100; border: 1px solid var(--border-light); text-align: center; }
         h1 { font-size: 1.7rem; margin-bottom: 4px; color: var(--primary-green); font-weight: 700; }
         .subtitle { font-size: 1.05rem; color: var(--text-medium); font-weight: 500; }
-        
-        .section {
-            background-color: var(--bg-card);
-            border-radius: 16px;
-            padding: 10px 10px;
-            margin-bottom: 10px;
-            box-shadow: 0 4px 12px var(--shadow-light);
-            border: 1px solid var(--border-light);
-        }
-        
-        .section-title {
-            color: var(--primary-green);
-            margin-bottom: 8px;
-            padding-bottom: 8px;
-            border-bottom: 2px solid var(--pale-green);
-            font-size: 1.35rem;
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 600;
-        }
-        
-        .courses-container {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            margin: 0 -15px;
-            padding: 0 15px;
-            border-radius: 12px;
-        }
-        
-        .courses-table {
-            width: 100%;
-            min-width: 700px;
-            border-collapse: collapse;
-            margin: 4px 0;
-            border-radius: 12px;
-            overflow: hidden;
-        }
-        
-        .courses-table th {
-            background-color: var(--primary-green);
-            color: white;
-            padding: 8px 12px;
-            text-align: left;
-            font-weight: 600;
-            font-size: 0.95rem;
-            border: 1px solid var(--primary-green);
-        }
-        
-        .courses-table td {
-            padding: 8px 12px;
-            border-bottom: 1px solid var(--border-light);
-            border-right: 1px solid var(--border-light);
-            background-color: var(--bg-white);
-            font-size: 0.92rem;
-            color: var(--text-medium);
-        }
-        
-        .courses-table th:nth-child(2),
-        .courses-table td:nth-child(2),
-        .courses-table th:nth-child(3),
-        .courses-table td:nth-child(3),
-        .courses-table th:nth-child(4),
-        .courses-table td:nth-child(4) { width: 25%; }
-        
-        .courses-table th:first-child,
-        .courses-table td:first-child { width: 5%; }
-        
+        .section { background-color: var(--bg-card); border-radius: 16px; padding: 10px 10px;
+            margin-bottom: 10px; box-shadow: 0 4px 12px var(--shadow-light); border: 1px solid var(--border-light); }
+        .section-title { color: var(--primary-green); margin-bottom: 8px; padding-bottom: 8px;
+            border-bottom: 2px solid var(--pale-green); font-size: 1.35rem;
+            display: flex; align-items: center; gap: 12px; font-weight: 600; }
+        .courses-container { overflow-x: auto; -webkit-overflow-scrolling: touch;
+            margin: 0 -15px; padding: 0 15px; border-radius: 12px; }
+        .courses-table { width: 100%; min-width: 700px; border-collapse: collapse;
+            margin: 4px 0; border-radius: 12px; overflow: hidden; }
+        .courses-table th { background-color: var(--primary-green); color: white;
+            padding: 8px 12px; text-align: left; font-weight: 600; font-size: 0.95rem;
+            border: 1px solid var(--primary-green); }
+        .courses-table td { padding: 8px 12px; border-bottom: 1px solid var(--border-light);
+            border-right: 1px solid var(--border-light); background-color: var(--bg-white);
+            font-size: 0.92rem; color: var(--text-medium); }
+        .courses-table th:nth-child(2), .courses-table td:nth-child(2),
+        .courses-table th:nth-child(3), .courses-table td:nth-child(3),
+        .courses-table th:nth-child(4), .courses-table td:nth-child(4) { width: 25%; }
+        .courses-table th:first-child, .courses-table td:first-child { width: 5%; }
         .course-row:nth-child(even) td { background-color: var(--bg-light); }
         .course-row:hover td { background-color: var(--pale-green); }
-        
         .btn-container { display: flex; flex-direction: column; gap: 10px; margin-top: 4px; }
-        
-        .btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 14px;
-            border-radius: 10px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.2s ease;
-            border: none;
-            font-size: 0.95rem;
-            text-align: center;
-            gap: 10px;
-        }
-        
+        .btn { display: flex; align-items: center; justify-content: center;
+            padding: 12px 14px; border-radius: 10px; text-decoration: none;
+            font-weight: 600; transition: all 0.2s ease; border: none;
+            font-size: 0.95rem; text-align: center; gap: 10px; }
         .btn-classroom { background-color: var(--primary-green); color: white; border: 1px solid var(--secondary-green); }
-        .btn-classroom:active { background-color: var(--secondary-green); transform: translateY(1px); box-shadow: 0 2px 8px rgba(46, 125, 50, 0.3); }
-        
+        .btn-classroom:active { background-color: var(--secondary-green); transform: translateY(1px); box-shadow: 0 2px 8px rgba(46,125,50,0.3); }
         .btn-video { background-color: white; color: var(--primary-green); border: 2px solid var(--primary-green); }
-        .btn-video:active { background-color: var(--pale-green); transform: translateY(1px); box-shadow: 0 2px 8px rgba(46, 125, 50, 0.2); }
-        
+        .btn-video:active { background-color: var(--pale-green); transform: translateY(1px); box-shadow: 0 2px 8px rgba(46,125,50,0.2); }
         .btn-link { background-color: white; color: var(--primary-green); border: 2px solid var(--primary-green); margin-top: 8px; }
-        .btn-link:active { background-color: var(--pale-green); transform: translateY(1px); box-shadow: 0 2px 8px rgba(46, 125, 50, 0.2); }
-        
+        .btn-link:active { background-color: var(--pale-green); transform: translateY(1px); box-shadow: 0 2px 8px rgba(46,125,50,0.2); }
         .btn-full { width: 100%; }
-        
         .btn-sm { padding: 6px 10px; font-size: 0.8rem; border-radius: 8px; gap: 6px; }
         .btn-sm.btn-link { margin-top: 4px; }
-        
-        .current-week-indicator {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            padding: 10px 14px;
-            margin: 0 0 12px 0;
-            border-radius: 10px;
-            font-weight: 600;
-            font-size: 0.95rem;
-            text-align: center;
-            background: var(--pale-green);
-            color: var(--primary-green);
-            border: 1px solid var(--light-green);
-        }
-        
+        .current-week-indicator { display: flex; align-items: center; justify-content: center;
+            gap: 8px; padding: 10px 14px; margin: 0 0 12px 0; border-radius: 10px;
+            font-weight: 600; font-size: 0.95rem; text-align: center;
+            background: var(--pale-green); color: var(--primary-green); border: 1px solid var(--light-green); }
         .current-week-indicator.nad { background: #f3e5f5; color: #6a1b9a; border-color: #ab47bc; }
         .current-week-indicator.pid { background: #e3f2fd; color: #0d47a1; border-color: #42a5f5; }
         .current-week-indicator.outside { background: #fff3e0; color: #e65100; border-color: #ffb74d; }
-        
         .edu-process-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 6px; }
-        
-        .edu-column {
-            background: white;
-            border: 1px solid var(--border-light);
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px var(--shadow-light);
-        }
-        
-        .edu-column-header {
-            background-color: var(--primary-green);
-            color: white;
-            padding: 8px 12px;
-            font-weight: 600;
-            text-align: center;
-            font-size: 0.95rem;
-        }
-        
+        .edu-column { background: white; border: 1px solid var(--border-light);
+            border-radius: 12px; overflow: hidden; box-shadow: 0 3px 10px var(--shadow-light); }
+        .edu-column-header { background-color: var(--primary-green); color: white;
+            padding: 8px 12px; font-weight: 600; text-align: center; font-size: 0.95rem; }
         .edu-column-content { padding: 8px 12px; }
-        
-        .edu-item {
-            padding: 6px 0;
-            border-bottom: 1px solid var(--border-light);
-            font-size: 0.9rem;
-            color: var(--text-medium);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        
+        .edu-item { padding: 6px 0; border-bottom: 1px solid var(--border-light);
+            font-size: 0.9rem; color: var(--text-medium); display: flex;
+            justify-content: space-between; align-items: center; }
         .edu-item:last-child { border-bottom: none; }
         .edu-item-label { font-weight: 500; color: var(--text-dark); }
         .edu-item-date { font-weight: 600; color: var(--primary-green); white-space: nowrap; }
-        
         .edu-process-note { font-size: 0.78rem; color: var(--text-light); font-style: italic; display: block; }
-        
-        .edu-badge-vacation {
-            background-color: var(--pale-green);
-            color: var(--primary-green);
-            padding: 2px 6px;
-            border-radius: 6px;
-            font-weight: 600;
-            font-size: 0.85rem;
-            border: 1px solid var(--light-green);
-        }
-        
-        .weeks-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 6px;
-            font-size: 0.95rem;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px var(--shadow-light);
-        }
-        
-        .weeks-table th {
-            background-color: var(--primary-green);
-            color: white;
-            padding: 8px;
-            text-align: center;
-            font-weight: 600;
-            border: 1px solid var(--primary-green);
-        }
-        
-        .weeks-table td {
-            padding: 6px 12px;
-            text-align: center;
-            border-bottom: 1px solid var(--border-light);
-            border-right: 1px solid var(--border-light);
-            background-color: white;
-        }
-        
+        .edu-badge-vacation { background-color: var(--pale-green); color: var(--primary-green);
+            padding: 2px 6px; border-radius: 6px; font-weight: 600; font-size: 0.85rem; border: 1px solid var(--light-green); }
+        .weeks-table { width: 100%; border-collapse: collapse; margin-top: 6px;
+            font-size: 0.95rem; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 10px var(--shadow-light); }
+        .weeks-table th { background-color: var(--primary-green); color: white;
+            padding: 8px; text-align: center; font-weight: 600; border: 1px solid var(--primary-green); }
+        .weeks-table td { padding: 6px 12px; text-align: center;
+            border-bottom: 1px solid var(--border-light); border-right: 1px solid var(--border-light); background-color: white; }
         .week-nad { background-color: var(--pale-green); color: var(--text-dark); font-weight: 600; border-left: 4px solid var(--primary-green); }
         .week-pid { background-color: white; color: var(--text-medium); border-left: 4px solid var(--light-green); }
-        
-        #replacement-section {
-            background: var(--bg-white);
-            border: 1px solid var(--border-light);
-            border-left: 5px solid var(--primary-green);
-            border-radius: 14px;
-            padding: 12px 16px;
-            margin-bottom: 10px;
-            box-shadow: 0 4px 12px var(--shadow-light);
-        }
-        
-        #replacement-section .note-title {
-            font-size: 1rem;
-            font-weight: 700;
-            color: var(--primary-green);
-            display: flex;
-            align-items: center;
-            gap: 8px;
-            margin-bottom: 8px;
-        }
-        
+        #replacement-section { background: var(--bg-white); border: 1px solid var(--border-light);
+            border-left: 5px solid var(--primary-green); border-radius: 14px;
+            padding: 12px 16px; margin-bottom: 10px; box-shadow: 0 4px 12px var(--shadow-light); }
+        #replacement-section .note-title { font-size: 1rem; font-weight: 700; color: var(--primary-green);
+            display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
         #replacement-list { font-size: 0.9rem; color: var(--text-medium); line-height: 1.6; }
-        
-        .replacement-item {
-            background: var(--danger-bg);
-            border-left: 4px solid var(--danger);
-            border-radius: 8px;
-            padding: 8px 12px;
-            margin-bottom: 8px;
-            color: var(--text-dark);
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 16px;
-            align-items: center;
-            font-size: 0.9rem;
-        }
-        
+        .replacement-item { background: var(--danger-bg); border-left: 4px solid var(--danger);
+            border-radius: 8px; padding: 8px 12px; margin-bottom: 8px;
+            color: var(--text-dark); display: flex; flex-wrap: wrap;
+            gap: 6px 16px; align-items: center; font-size: 0.9rem; }
         .replacement-item:last-child { margin-bottom: 0; }
-        
-        .replacement-item > div {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-        }
-        
-        .replacement-item .repl-date {
-            font-weight: 700;
-            color: var(--danger);
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-        }
-        
+        .replacement-item > div { display: inline-flex; align-items: center; gap: 5px; }
+        .replacement-item .repl-date { font-weight: 700; color: var(--danger);
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.3px; }
         .replacement-item .repl-pair { font-weight: 700; color: var(--primary-green); }
         .replacement-item .repl-subject { font-weight: 600; }
         .replacement-item .repl-teacher { color: var(--text-medium); font-size: 0.85rem; }
-        
         .no-replacements { color: var(--text-medium); font-style: italic; padding: 6px 0; }
         .loading-replacements { color: var(--text-light); font-style: italic; }
-        
-        .text-schedule-table td.replacement-highlight {
-            background-color: #ffcdd2 !important;
-            border: 2px solid #e53935 !important;
-            position: relative;
-        }
-        
-        .text-schedule-table td.replacement-highlight::after {
-            content: "заміна";
-            position: absolute;
-            top: 2px;
-            right: 2px;
-            background: #e53935;
-            color: #fff;
-            font-size: 0.6rem;
-            font-weight: 700;
-            padding: 1px 4px;
-            border-radius: 4px;
-            text-transform: uppercase;
-            letter-spacing: 0.3px;
-        }
-        
-        .replacement-subject-text {
-            color: #c62828;
-            font-weight: 700;
-            font-size: 0.85rem;
-            line-height: 1.3;
-        }
-        
-        footer {
-            text-align: center;
-            margin-top: 20px;
-            padding-top: 12px;
-            border-top: 1px solid var(--border-light);
-            color: var(--text-light);
-            font-size: 0.8rem;
-            line-height: 1.4;
-        }
-        
+        .text-schedule-table td.replacement-highlight { background-color: #ffcdd2 !important;
+            border: 2px solid #e53935 !important; position: relative; }
+        .text-schedule-table td.replacement-highlight::after { content: "заміна";
+            position: absolute; top: 2px; right: 2px; background: #e53935; color: #fff;
+            font-size: 0.6rem; font-weight: 700; padding: 1px 4px;
+            border-radius: 4px; text-transform: uppercase; letter-spacing: 0.3px; }
+        .replacement-subject-text { color: #c62828; font-weight: 700; font-size: 0.85rem; line-height: 1.3; }
+        footer { text-align: center; margin-top: 20px; padding-top: 12px;
+            border-top: 1px solid var(--border-light); color: var(--text-light);
+            font-size: 0.8rem; line-height: 1.4; }
         @media (max-width: 480px) {
             body { font-size: 14px; padding: 8px; }
             header { padding: 14px 12px; border-radius: 14px; }
@@ -371,79 +137,34 @@
             .replacement-item { font-size: 0.85rem; gap: 4px 12px; }
             .replacement-item .repl-date { font-size: 0.8rem; }
         }
-        
         @media (max-width: 360px) {
             h1 { font-size: 1.4rem; }
             .section-title { font-size: 1.15rem; }
             .courses-table { min-width: 650px; }
         }
-        
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(10px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
         .section { animation: fadeIn 0.4s ease-out; }
-        
         .touch-friendly { padding: 6px; min-height: 42px; }
-        
         .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
         .no-scrollbar::-webkit-scrollbar { display: none; }
-        
         .teacher-name { font-size: 0.86rem; color: var(--text-light); margin-top: 2px; }
         .course-name { font-weight: 500; color: var(--text-dark); }
-        
-        .current-week {
-            box-shadow: 0 0 0 3px var(--light-green) !important;
-            background-color: #f1f8e9 !important;
-            font-weight: bold !important;
-        }
-        
-        .text-schedule-container {
-            overflow-x: auto;
-            -webkit-overflow-scrolling: touch;
-            margin: 0 -15px;
-            padding: 0 15px;
-            border-radius: 12px;
-        }
-        
-        .text-schedule-table {
-            width: 100%;
-            min-width: 800px;
-            border-collapse: collapse;
-            margin: 4px 0;
-            border-radius: 12px;
-            overflow: hidden;
-            box-shadow: 0 3px 10px var(--shadow-light);
-        }
-        
-        .text-schedule-table th {
-            background-color: var(--primary-green);
-            color: white;
-            padding: 10px 12px;
-            text-align: center;
-            font-weight: 600;
-            font-size: 0.95rem;
-            border: 1px solid var(--primary-green);
-        }
-        
-        .text-schedule-table td {
-            padding: 10px 12px;
-            border-bottom: 1px solid var(--border-light);
-            border-right: 1px solid var(--border-light);
-            background-color: var(--bg-white);
-            font-size: 0.9rem;
-            color: var(--text-medium);
-            vertical-align: top;
-            text-align: center;
-        }
-        
+        .current-week { box-shadow: 0 0 0 3px var(--light-green) !important;
+            background-color: #f1f8e9 !important; font-weight: bold !important; }
+        .text-schedule-container { overflow-x: auto; -webkit-overflow-scrolling: touch;
+            margin: 0 -15px; padding: 0 15px; border-radius: 12px; }
+        .text-schedule-table { width: 100%; min-width: 800px; border-collapse: collapse;
+            margin: 4px 0; border-radius: 12px; overflow: hidden; box-shadow: 0 3px 10px var(--shadow-light); }
+        .text-schedule-table th { background-color: var(--primary-green); color: white;
+            padding: 10px 12px; text-align: center; font-weight: 600; font-size: 0.95rem; border: 1px solid var(--primary-green); }
+        .text-schedule-table td { padding: 10px 12px; border-bottom: 1px solid var(--border-light);
+            border-right: 1px solid var(--border-light); background-color: var(--bg-white);
+            font-size: 0.9rem; color: var(--text-medium); vertical-align: top; text-align: center; }
         .text-schedule-table td:nth-child(1) { background-color: var(--pale-green); font-weight: 600; color: var(--text-dark); }
         .text-schedule-table tr:nth-child(even) td { background-color: var(--bg-light); }
         .text-schedule-table tr:nth-child(even) td:nth-child(1) { background-color: var(--pale-green); }
         .text-schedule-table tr:hover td { background-color: #f0f8f0; }
         .text-schedule-table tr:hover td:nth-child(1) { background-color: #e0f0e0; }
-        
         .schedule-week-nad { color: #800080; font-weight: 600; font-size: 0.65rem; font-style: italic; }
         .schedule-week-pid { color: #0000FF; font-weight: 600; font-size: 0.65rem; font-style: italic; }
         .empty-slot { color: var(--text-light); font-weight: 600; font-style: italic; }
@@ -455,24 +176,17 @@
             <h1><i class="fas fa-users"></i> Група Т-22</h1>
             <p class="subtitle">1 семестр 2026-2027</p>
         </header>
-        
+
         <section class="section">
             <h2 class="section-title"><i class="fas fa-table"></i> Розклад занять у 1 семестрі</h2>
-            
             <div id="current-week-indicator" class="current-week-indicator">
                 <i class="fas fa-spinner fa-spin"></i> Визначення поточного тижня…
             </div>
-            
             <div class="text-schedule-container no-scrollbar">
                 <table class="text-schedule-table">
                     <thead>
                         <tr>
-                            <th>Пара</th>
-                            <th>Понеділок</th>
-                            <th>Вівторок</th>
-                            <th>Середа</th>
-                            <th>Четвер</th>
-                            <th>П'ятниця</th>
+                            <th>Пара</th><th>Понеділок</th><th>Вівторок</th><th>Середа</th><th>Четвер</th><th>П'ятниця</th>
                         </tr>
                     </thead>
                     <tbody>
@@ -523,13 +237,12 @@
                     </tbody>
                 </table>
             </div>
-            
             <p style="text-align: center; color: var(--text-light); margin-top: 12px; font-size: 0.9rem;">
                 <i class="fas fa-info-circle"></i> <span class="schedule-week-nad">над рис.</span> – заняття проводяться у тижні над рискою<br>
                 <i class="fas fa-info-circle"></i> <span class="schedule-week-pid">під рис.</span> – заняття проводяться у тижні під рискою
             </p>
         </section>
-        
+
         <div id="replacement-section">
             <div class="note-title">
                 <i class="fas fa-exclamation-circle" style="color: #FF0000;"></i>
@@ -547,291 +260,97 @@
                 </a>
             </div>
         </div>
-        
+
         <section class="section">
             <h2 class="section-title"><i class="fas fa-book"></i> Курси ClassRoom та відео зустрічі</h2>
-            
             <div class="courses-container no-scrollbar">
                 <table class="courses-table">
                     <thead>
                         <tr>
-                            <th>№</th>
-                            <th>Предмет / Викладач</th>
-                            <th>Увійти на відео конференцію</th>
-                            <th>Підписатись на курс ClassRoom</th>
+                            <th>№</th><th>Предмет / Викладач</th>
+                            <th>Увійти на відео конференцію</th><th>Підписатись на курс ClassRoom</th>
                         </tr>
                     </thead>
                     <tbody>
                         <tr class="course-row">
                             <td>1</td>
-                            <td>
-                                <div class="course-name">Інформатика та комп'ютерна техніка</div>
-                                <div class="teacher-name">Демченко Галина Миколаївна</div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://us02web.zoom.us/j/88166268181?pwd=2bNQSBs0H3aLi3N1GagTIrsvcc1bd0.1" class="btn btn-video touch-friendly" target="_blank">
-                                        <i class="fas fa-video"></i>Zoom
-                                    </a>
-                                </div>
-                                ID: 881 6626 8181 <span class="empty-slot">/</span> Код:&nbsp;353535
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://classroom.google.com/c/ODc1NTkwOTMyMzY5?cjc=tgq2kq4b" class="btn btn-classroom touch-friendly" target="_blank">
-                                        <i class="fas fa-chalkboard-teacher"></i>Classroom
-                                    </a>
-                                </div>
-                            </td>
+                            <td><div class="course-name">Інформатика та комп'ютерна техніка</div><div class="teacher-name">Демченко Галина Миколаївна</div></td>
+                            <td><div class="btn-container"><a href="https://us02web.zoom.us/j/88166268181?pwd=2bNQSBs0H3aLi3N1GagTIrsvcc1bd0.1" class="btn btn-video touch-friendly" target="_blank"><i class="fas fa-video"></i>Zoom</a></div>ID: 881 6626 8181 <span class="empty-slot">/</span> Код:&nbsp;353535</td>
+                            <td><div class="btn-container"><a href="https://classroom.google.com/c/ODc1NTkwOTMyMzY5?cjc=tgq2kq4b" class="btn btn-classroom touch-friendly" target="_blank"><i class="fas fa-chalkboard-teacher"></i>Classroom</a></div></td>
                         </tr>
                         <tr class="course-row">
                             <td>2</td>
-                            <td>
-                                <div class="course-name">Менеджмент</div>
-                                <div class="teacher-name">Донцова Лариса Дем'янівна</div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://meet.google.com/hre-iyxa-jsc?hs=179&authuser=0" class="btn btn-video touch-friendly" target="_blank">
-                                        <i class="fas fa-video"></i>Google Meet
-                                    </a>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://classroom.google.com/c/NTI2OTU3OTM2NTcz?cjc=sjveski" class="btn btn-classroom touch-friendly" target="_blank">
-                                        <i class="fas fa-chalkboard-teacher"></i>Classroom
-                                    </a>
-                                </div>
-                            </td>
+                            <td><div class="course-name">Менеджмент</div><div class="teacher-name">Донцова Лариса Дем'янівна</div></td>
+                            <td><div class="btn-container"><a href="https://meet.google.com/hre-iyxa-jsc?hs=179&authuser=0" class="btn btn-video touch-friendly" target="_blank"><i class="fas fa-video"></i>Google Meet</a></div></td>
+                            <td><div class="btn-container"><a href="https://classroom.google.com/c/NTI2OTU3OTM2NTcz?cjc=sjveski" class="btn btn-classroom touch-friendly" target="_blank"><i class="fas fa-chalkboard-teacher"></i>Classroom</a></div></td>
                         </tr>
                         <tr class="course-row">
                             <td>3</td>
-                            <td>
-                                <div class="course-name">Фізична культура</div>
-                                <div class="teacher-name">Літинський Максим Валерійович</div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://us04web.zoom.us/j/79245614245?pwd=4tTAiOaNWh062H8a2rwZybqGSyiLme.1&omn=79245614245" class="btn btn-video touch-friendly" target="_blank">
-                                        <i class="fas fa-video"></i>Zoom
-                                    </a>
-                                </div>
-                                ID: 792 4561 4245 <span class="empty-slot">/</span> Код:&nbsp;0ADqg4
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://classroom.google.com/c/ODc2MDk0MDM3NTU4?cjc=7rd2j5rk" class="btn btn-classroom touch-friendly" target="_blank">
-                                        <i class="fas fa-chalkboard-teacher"></i>Classroom
-                                    </a>
-                                </div>
-                            </td>
+                            <td><div class="course-name">Фізична культура</div><div class="teacher-name">Літинський Максим Валерійович</div></td>
+                            <td><div class="btn-container"><a href="https://us04web.zoom.us/j/79245614245?pwd=4tTAiOaNWh062H8a2rwZybqGSyiLme.1&omn=79245614245" class="btn btn-video touch-friendly" target="_blank"><i class="fas fa-video"></i>Zoom</a></div>ID: 792 4561 4245 <span class="empty-slot">/</span> Код:&nbsp;0ADqg4</td>
+                            <td><div class="btn-container"><a href="https://classroom.google.com/c/ODc2MDk0MDM3NTU4?cjc=7rd2j5rk" class="btn btn-classroom touch-friendly" target="_blank"><i class="fas fa-chalkboard-teacher"></i>Classroom</a></div></td>
                         </tr>
                         <tr class="course-row">
                             <td>4</td>
-                            <td>
-                                <div class="course-name">Підприємництво та культура бізнесу</div>
-                                <div class="teacher-name">Непочатова Галина Володимирівна</div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://us04web.zoom.us/j/5499473135?pwd=sv5lb5zYZbk9zH3PpTeWf92XlcAOJw.1" class="btn btn-video touch-friendly" target="_blank">
-                                        <i class="fas fa-video"></i>Zoom
-                                    </a>
-                                </div>
-                                ID: 549 947 3135 <span class="empty-slot">/</span> Код:&nbsp;202627
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://classroom.google.com/c/ODc2NDM3NjU2NTYz?cjc=k2afyfuq" class="btn btn-classroom touch-friendly" target="_blank">
-                                        <i class="fas fa-chalkboard-teacher"></i>Classroom
-                                    </a>
-                                </div>
-                            </td>
+                            <td><div class="course-name">Підприємництво та культура бізнесу</div><div class="teacher-name">Непочатова Галина Володимирівна</div></td>
+                            <td><div class="btn-container"><a href="https://us04web.zoom.us/j/5499473135?pwd=sv5lb5zYZbk9zH3PpTeWf92XlcAOJw.1" class="btn btn-video touch-friendly" target="_blank"><i class="fas fa-video"></i>Zoom</a></div>ID: 549 947 3135 <span class="empty-slot">/</span> Код:&nbsp;202627</td>
+                            <td><div class="btn-container"><a href="https://classroom.google.com/c/ODc2NDM3NjU2NTYz?cjc=k2afyfuq" class="btn btn-classroom touch-friendly" target="_blank"><i class="fas fa-chalkboard-teacher"></i>Classroom</a></div></td>
                         </tr>
                         <tr class="course-row">
                             <td>5</td>
-                            <td>
-                                <div class="course-name">Соціологія</div>
-                                <div class="teacher-name">Воронцова Вікторія Олексіївна</div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                   <a href="https://us02web.zoom.us/j/9528446665?pwd=R2FNQ1VoejlZY3JySndidmphNnU0Zz09" class="btn btn-video touch-friendly" target="_blank">
-                                        <i class="fas fa-video"></i>Zoom
-                                    </a>
-                                </div>
-                                ID: 952 844 6665 <span class="empty-slot">/</span> Код:&nbsp;12345
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://classroom.google.com/c/ODcwNDQ1NzU0NjQ4?hl=ru&hl=ru&cjc=435gvb5e" class="btn btn-classroom touch-friendly" target="_blank">
-                                        <i class="fas fa-chalkboard-teacher"></i>Classroom
-                                    </a>
-                                </div>
-                            </td>
+                            <td><div class="course-name">Соціологія</div><div class="teacher-name">Воронцова Вікторія Олексіївна</div></td>
+                            <td><div class="btn-container"><a href="https://us02web.zoom.us/j/9528446665?pwd=R2FNQ1VoejlZY3JySndidmphNnU0Zz09" class="btn btn-video touch-friendly" target="_blank"><i class="fas fa-video"></i>Zoom</a></div>ID: 952 844 6665 <span class="empty-slot">/</span> Код:&nbsp;12345</td>
+                            <td><div class="btn-container"><a href="https://classroom.google.com/c/ODcwNDQ1NzU0NjQ4?hl=ru&hl=ru&cjc=435gvb5e" class="btn btn-classroom touch-friendly" target="_blank"><i class="fas fa-chalkboard-teacher"></i>Classroom</a></div></td>
                         </tr>
                         <tr class="course-row">
                             <td>6</td>
-                            <td>
-                                <div class="course-name">Іноземна мова (за професійним спрямуванням)</div>
-                                <div class="teacher-name">Щірова Олена Сергіївна</div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://us04web.zoom.us/j/72704165010?pwd=GcL9saZfHeoHoL02oVuVMzCpoeD78W.1" class="btn btn-video touch-friendly" target="_blank">
-                                        <i class="fas fa-video"></i>Zoom
-                                    </a>
-                                </div>
-                                ID: 727 0416 5010 <span class="empty-slot">/</span> Код:&nbsp;3c3gK5
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://classroom.google.com/c/ODc2MDk2NTYzMzA4?cjc=5ur67vyb" class="btn btn-classroom touch-friendly" target="_blank">
-                                        <i class="fas fa-chalkboard-teacher"></i>Classroom
-                                    </a>
-                                </div>
-                            </td>
+                            <td><div class="course-name">Іноземна мова (за професійним спрямуванням)</div><div class="teacher-name">Щірова Олена Сергіївна</div></td>
+                            <td><div class="btn-container"><a href="https://us04web.zoom.us/j/72704165010?pwd=GcL9saZfHeoHoL02oVuVMzCpoeD78W.1" class="btn btn-video touch-friendly" target="_blank"><i class="fas fa-video"></i>Zoom</a></div>ID: 727 0416 5010 <span class="empty-slot">/</span> Код:&nbsp;3c3gK5</td>
+                            <td><div class="btn-container"><a href="https://classroom.google.com/c/ODc2MDk2NTYzMzA4?cjc=5ur67vyb" class="btn btn-classroom touch-friendly" target="_blank"><i class="fas fa-chalkboard-teacher"></i>Classroom</a></div></td>
                         </tr>
                         <tr class="course-row">
                             <td>7</td>
-                            <td>
-                                <div class="course-name">Основи маркетингу</div>
-                                <div class="teacher-name">Донцова Лариса Лем'янівна</div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://meet.google.com/hre-iyxa-jsc?hs=179&authuser=0" class="btn btn-video touch-friendly" target="_blank">
-                                        <i class="fas fa-video"></i>Google Meet
-                                    </a>
-                                </div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://classroom.google.com/c/NTQ0OTgxMzExMzY3?cjc=7two7ub" class="btn btn-classroom touch-friendly" target="_blank">
-                                        <i class="fas fa-chalkboard-teacher"></i>Classroom
-                                    </a>
-                                </div>
-                            </td>
+                            <td><div class="course-name">Основи маркетингу</div><div class="teacher-name">Донцова Лариса Лем'янівна</div></td>
+                            <td><div class="btn-container"><a href="https://meet.google.com/hre-iyxa-jsc?hs=179&authuser=0" class="btn btn-video touch-friendly" target="_blank"><i class="fas fa-video"></i>Google Meet</a></div></td>
+                            <td><div class="btn-container"><a href="https://classroom.google.com/c/NTQ0OTgxMzExMzY3?cjc=7two7ub" class="btn btn-classroom touch-friendly" target="_blank"><i class="fas fa-chalkboard-teacher"></i>Classroom</a></div></td>
                         </tr>
                         <tr class="course-row">
                             <td>8</td>
-                            <td>
-                                <div class="course-name">Вступ до фаху та фінансова грамотність</div>
-                                <div class="teacher-name">Непочатова Галина Володимирівна</div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://us04web.zoom.us/j/5499473135?pwd=sv5lb5zYZbk9zH3PpTeWf92XlcAOJw.1" class="btn btn-video touch-friendly" target="_blank">
-                                        <i class="fas fa-video"></i>Zoom
-                                    </a>
-                                </div>
-                                ID: 549 947 3135 <span class="empty-slot">/</span> Код:&nbsp;202627
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://classroom.google.com/c/ODc2NDM4MjY1OTA4?cjc=svirnbln" class="btn btn-classroom touch-friendly" target="_blank">
-                                        <i class="fas fa-chalkboard-teacher"></i>Classroom
-                                    </a>
-                                </div>
-                            </td>
+                            <td><div class="course-name">Вступ до фаху та фінансова грамотність</div><div class="teacher-name">Непочатова Галина Володимирівна</div></td>
+                            <td><div class="btn-container"><a href="https://us04web.zoom.us/j/5499473135?pwd=sv5lb5zYZbk9zH3PpTeWf92XlcAOJw.1" class="btn btn-video touch-friendly" target="_blank"><i class="fas fa-video"></i>Zoom</a></div>ID: 549 947 3135 <span class="empty-slot">/</span> Код:&nbsp;202627</td>
+                            <td><div class="btn-container"><a href="https://classroom.google.com/c/ODc2NDM4MjY1OTA4?cjc=svirnbln" class="btn btn-classroom touch-friendly" target="_blank"><i class="fas fa-chalkboard-teacher"></i>Classroom</a></div></td>
                         </tr>
                         <tr class="course-row">
                             <td>9</td>
-                            <td>
-                                <div class="course-name">Комерційне товарознавство</div>
-                                <div class="teacher-name">Попова Ірина Анатоліївна</div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://us02web.zoom.us/j/88126708268?pwd=6MCiYXy6hLctWaM3uUw6hnXDrHuZRD.1" class="btn btn-video touch-friendly" target="_blank">
-                                        <i class="fas fa-video"></i>Zoom
-                                    </a>
-                                </div>
-                                ID: 881 2670 8268  <span class="empty-slot">/</span> Код:&nbsp;941025
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://classroom.google.com/c/ODc2NTQyNjE3NjI5?cjc=2oyjas5g" class="btn btn-classroom touch-friendly" target="_blank">
-                                        <i class="fas fa-chalkboard-teacher"></i>Classroom
-                                    </a>
-                                </div>
-                            </td>
+                            <td><div class="course-name">Комерційне товарознавство</div><div class="teacher-name">Попова Ірина Анатоліївна</div></td>
+                            <td><div class="btn-container"><a href="https://us02web.zoom.us/j/88126708268?pwd=6MCiYXy6hLctWaM3uUw6hnXDrHuZRD.1" class="btn btn-video touch-friendly" target="_blank"><i class="fas fa-video"></i>Zoom</a></div>ID: 881 2670 8268 <span class="empty-slot">/</span> Код:&nbsp;941025</td>
+                            <td><div class="btn-container"><a href="https://classroom.google.com/c/ODc2NTQyNjE3NjI5?cjc=2oyjas5g" class="btn btn-classroom touch-friendly" target="_blank"><i class="fas fa-chalkboard-teacher"></i>Classroom</a></div></td>
                         </tr>
                         <tr class="course-row">
                             <td>10</td>
-                            <td>
-                                <div class="course-name">Економіка підприємства</div>
-                                <div class="teacher-name">Гончаренко Маргарита Леонідівна</div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://us05web.zoom.us/j/9520468108?pwd=OG81cmJSdExqTzcxQ01mVGNPdk96dz09" class="btn btn-video touch-friendly" target="_blank">
-                                        <i class="fas fa-video"></i>Zoom
-                                    </a>
-                                </div>
-                                ID: 952 046 8108 <span class="empty-slot">/</span> Код:&nbsp;6YRh96
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://classroom.google.com/c/ODc2MzgwMTk1Mzc4?cjc=is27syd2" class="btn btn-classroom touch-friendly" target="_blank">
-                                        <i class="fas fa-chalkboard-teacher"></i>Classroom
-                                    </a>
-                                </div>
-                            </td>
+                            <td><div class="course-name">Економіка підприємства</div><div class="teacher-name">Гончаренко Маргарита Леонідівна</div></td>
+                            <td><div class="btn-container"><a href="https://us05web.zoom.us/j/9520468108?pwd=OG81cmJSdExqTzcxQ01mVGNPdk96dz09" class="btn btn-video touch-friendly" target="_blank"><i class="fas fa-video"></i>Zoom</a></div>ID: 952 046 8108 <span class="empty-slot">/</span> Код:&nbsp;6YRh96</td>
+                            <td><div class="btn-container"><a href="https://classroom.google.com/c/ODc2MzgwMTk1Mzc4?cjc=is27syd2" class="btn btn-classroom touch-friendly" target="_blank"><i class="fas fa-chalkboard-teacher"></i>Classroom</a></div></td>
                         </tr>
                         <tr class="course-row">
                             <td>11</td>
-                            <td>
-                                <div class="course-name">Логістика</div>
-                                <div class="teacher-name">Непочатова Галина Володимирівна</div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://us04web.zoom.us/j/5499473135?pwd=sv5lb5zYZbk9zH3PpTeWf92XlcAOJw.1" class="btn btn-video touch-friendly" target="_blank">
-                                        <i class="fas fa-video"></i>Zoom
-                                    </a>
-                                </div>
-                                ID: 549 947 3135 <span class="empty-slot">/</span> Код:&nbsp;202627
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://classroom.google.com/c/ODc2NDM5MDg4MDk0?cjc=zt6xdagt" class="btn btn-classroom touch-friendly" target="_blank">
-                                        <i class="fas fa-chalkboard-teacher"></i>Classroom
-                                    </a>
-                                </div>
-                            </td>
+                            <td><div class="course-name">Логістика</div><div class="teacher-name">Непочатова Галина Володимирівна</div></td>
+                            <td><div class="btn-container"><a href="https://us04web.zoom.us/j/5499473135?pwd=sv5lb5zYZbk9zH3PpTeWf92XlcAOJw.1" class="btn btn-video touch-friendly" target="_blank"><i class="fas fa-video"></i>Zoom</a></div>ID: 549 947 3135 <span class="empty-slot">/</span> Код:&nbsp;202627</td>
+                            <td><div class="btn-container"><a href="https://classroom.google.com/c/ODc2NDM5MDg4MDk0?cjc=zt6xdagt" class="btn btn-classroom touch-friendly" target="_blank"><i class="fas fa-chalkboard-teacher"></i>Classroom</a></div></td>
                         </tr>
                         <tr class="course-row">
                             <td>12</td>
-                            <td>
-                                <div class="course-name">Фінанси, гроші та кредит</div>
-                                <div class="teacher-name">Гончаренко Маргарита Леонідівна</div>
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://us05web.zoom.us/j/9520468108?pwd=OG81cmJSdExqTzcxQ01mVGNPdk96dz09" class="btn btn-video touch-friendly" target="_blank">
-                                        <i class="fas fa-video"></i>Zoom
-                                    </a>
-                                </div>
-                                ID: 952 046 8108 <span class="empty-slot">/</span> Код:&nbsp;6YRh96
-                            </td>
-                            <td>
-                                <div class="btn-container">
-                                    <a href="https://classroom.google.com/c/ODc2NTYyMjE2MTIx?cjc=w4bzrqo7" class="btn btn-classroom touch-friendly" target="_blank">
-                                        <i class="fas fa-chalkboard-teacher"></i>Classroom
-                                    </a>
-                                </div>
-                            </td>
+                            <td><div class="course-name">Фінанси, гроші та кредит</div><div class="teacher-name">Гончаренко Маргарита Леонідівна</div></td>
+                            <td><div class="btn-container"><a href="https://us05web.zoom.us/j/9520468108?pwd=OG81cmJSdExqTzcxQ01mVGNPdk96dz09" class="btn btn-video touch-friendly" target="_blank"><i class="fas fa-video"></i>Zoom</a></div>ID: 952 046 8108 <span class="empty-slot">/</span> Код:&nbsp;6YRh96</td>
+                            <td><div class="btn-container"><a href="https://classroom.google.com/c/ODc2NTYyMjE2MTIx?cjc=w4bzrqo7" class="btn btn-classroom touch-friendly" target="_blank"><i class="fas fa-chalkboard-teacher"></i>Classroom</a></div></td>
                         </tr>
                     </tbody>
                 </table>
             </div>
         </section>
-        
+
         <section class="section">
             <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Графік освітнього процесу</h2>
-            
             <div class="edu-process-grid">
                 <div class="edu-column">
                     <div class="edu-column-header"><i class="fas fa-bookmark"></i> 1 семестр</div>
@@ -871,16 +390,12 @@
                 </div>
             </div>
         </section>
-        
+
         <section class="section">
             <h2 class="section-title"><i class="fas fa-calendar-week"></i> Розподіл тижнів</h2>
-            
             <table class="weeks-table">
                 <thead>
-                    <tr>
-                        <th>НАД РИСкою</th>
-                        <th>ПІД РИСкою</th>
-                    </tr>
+                    <tr><th>НАД РИСкою</th><th>ПІД РИСкою</th></tr>
                 </thead>
                 <tbody>
                     <tr><td class="week-nad">31.08.26 - 06.09.26</td><td class="week-pid">07.09.26 - 13.09.26</td></tr>
@@ -895,7 +410,7 @@
                 </tbody>
             </table>
         </section>
-        
+
         <footer>
             <p>Група Т-22 / 1 семестр 2026-2027</p>
         </footer>
@@ -910,7 +425,7 @@
             const weekCells = document.querySelectorAll('.weeks-table td');
             const indicatorEl = document.getElementById('current-week-indicator');
             let currentWeekType = null;
-            
+
             weekCells.forEach(cell => {
                 const cellText = cell.textContent.trim();
                 const dateRange = cellText.split(' - ');
@@ -933,7 +448,7 @@
                     }
                 }
             });
-            
+
             if (indicatorEl) {
                 if (currentWeekType === 'nad') {
                     indicatorEl.className = 'current-week-indicator nad';
@@ -946,30 +461,26 @@
                     indicatorEl.innerHTML = '<i class="fas fa-info-circle"></i> Поточна дата поза навчальним розкладом';
                 }
             }
-            
-            // ============================================================
-            //  ПЛАВНА ПРОКРУТКА
-            // ============================================================
+
+            // Плавна прокрутка
             document.querySelectorAll('.section-title').forEach(title => {
                 title.style.cursor = 'pointer';
                 title.addEventListener('click', function() {
                     this.closest('.section').scrollIntoView({ behavior: 'smooth', block: 'start' });
                 });
             });
-            
+
             // ============================================================
             //  ПЕРЕВІРКА ЗАМІН
             // ============================================================
             const SHEET_ID = '1QIn-Hnj49b32rjwrMaay_TRu-UQjA6YTb9Um2lzmUOk';
             const GROUP_NAME = 'Т-22';
-            
             const replacementListEl = document.getElementById('replacement-list');
-            
-            // Кеш-бастинг — щоб кожне завантаження давало свіжі дані
+
             function buildSheetUrl() {
                 return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=0&t=${Date.now()}`;
             }
-            
+
             function normalizeDate(str) {
                 if (!str) return '';
                 const parts = String(str).match(/(\d{1,4})[./-](\d{1,2})[./-](\d{1,4})/);
@@ -978,9 +489,9 @@
                 let month = parseInt(parts[2], 10);
                 let year = parseInt(parts[3], 10);
                 if (year < 100) year += 2000;
-                return `${String(day).padStart(2, '0')}.${String(month).padStart(2, '0')}.${year}`;
+                return `${String(day).padStart(2,'0')}.${String(month).padStart(2,'0')}.${year}`;
             }
-            
+
             function getDayColumnFromDate(dateStr) {
                 if (!dateStr) return -1;
                 const parts = String(dateStr).match(/(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})/);
@@ -989,17 +500,17 @@
                 const month = parseInt(parts[2], 10);
                 let year = parseInt(parts[3], 10);
                 if (year < 100) year += 2000;
-                const dow = new Date(year, month - 1, day).getDay(); // 0=Нд, 1=Пн...
+                const dow = new Date(year, month - 1, day).getDay();
                 return (dow >= 1 && dow <= 5) ? dow : -1;
             }
-            
+
             function parseFeed(jsonText) {
                 const start = jsonText.indexOf('{');
                 const end = jsonText.lastIndexOf('}');
                 if (start === -1 || end === -1) return [];
                 const data = JSON.parse(jsonText.substring(start, end + 1));
                 if (!data.table) return [];
-                
+
                 let headers = data.table.cols.map(c => (c && c.label) ? String(c.label) : '');
                 const labelsEmpty = headers.every(h => !h.trim());
                 const rows = (data.table.rows || []).map(r =>
@@ -1016,61 +527,82 @@
                 }
                 return [headers, ...rows];
             }
-            
+
+            /**
+             * ⚡ ВИПРАВЛЕНО: colMap НЕ скидається при новому блоці «Дата».
+             * Заголовок оновлюється, тільки якщо в блоці є новий рядок «Група | Освітній компонент | …».
+             */
             function parseReplacementsData(data) {
                 const result = [];
                 let currentDate = '';
-                let headerRow = -1;
                 let colMap = {};
                 let lastGroup = '';
-                
+                let blocksFound = 0;
+
                 for (let r = 0; r < data.length; r++) {
                     const row = data[r] || [];
+                    if (row.length === 0) continue;
                     const first = String(row[0] || '').trim().toLowerCase();
-                    
-                    if (first === 'дата' || first.startsWith('дата')) {
+
+                    // Блок «Дата …»
+                    if (first === 'дата' || first.startsWith('дата ')) {
                         let dateStr = String(row[1] || '').trim();
                         if (!/\d/.test(dateStr)) dateStr = String(row[0] || '').trim();
                         currentDate = normalizeDate(dateStr);
-                        headerRow = -1;
-                        colMap = {};
                         lastGroup = '';
+                        blocksFound++;
+                        console.log(`[Парсер] Блок #${blocksFound}: дата = ${currentDate}`);
                         continue;
                     }
-                    
-                    if (first.includes('група') && headerRow === -1) {
+
+                    // Рядок-заголовок «Група | … | Освітній компонент | Аудит | Викладач»
+                    const rowStr = row.map(c => String(c || '').toLowerCase()).join('|');
+                    if (first.includes('група') &&
+                        (rowStr.includes('освітн') || rowStr.includes('предмет') || rowStr.includes('компонент'))) {
                         colMap = {};
                         for (let c = 0; c < row.length; c++) {
                             const h = String(row[c] || '').toLowerCase().trim();
                             if (!h) continue;
-                            if (h.includes('група') || h === 'гр' || h === 'гр.') colMap.group = c;
-                            else if (h.includes('освітн') || h.includes('компонент') || h.includes('предмет') || h.includes('дисциплін') || h.includes('назва')) colMap.subject = c;
-                            else if (h.includes('аудит') || h === 'ауд' || h === 'ауд.' || h.includes('каб')) colMap.audit = c;
-                            else if (h.includes('викладач') || h.includes('піб') || h.includes('викл')) colMap.teacher = c;
-                            else if (h.includes('пара') || h === '№' || h === '№ п.' || h.includes('номер')) colMap.pair = c;
-                            else if (h.includes('час') || h.includes('годин')) colMap.time = c;
+                            if (h.includes('група')) colMap.group = c;
+                            else if (h.includes('освітн') || h.includes('компонент') || h.includes('предмет') || h.includes('дисциплін')) colMap.subject = c;
+                            else if (h.includes('аудит') || h.includes('каб')) colMap.audit = c;
+                            else if (h.includes('викладач') || h.includes('піб')) colMap.teacher = c;
+                            else if (h.includes('пара') || h === '№' || h.includes('номер')) colMap.pair = c;
+                            else if (h.includes('час')) colMap.time = c;
                         }
-                        if (colMap.pair === undefined && colMap.group !== undefined && colMap.subject !== undefined) {
-                            if (colMap.subject - colMap.group === 2) {
-                                colMap.pair = colMap.group + 1;
-                            }
+                        // Порожня колонка між «Група» і «Освітній компонент» = «Пара»
+                        if (colMap.pair === undefined &&
+                            colMap.group !== undefined && colMap.subject !== undefined &&
+                            (colMap.subject - colMap.group === 2)) {
+                            colMap.pair = colMap.group + 1;
                         }
-                        headerRow = r;
+                        console.log('[Парсер] Заголовок колонок:', colMap);
                         continue;
                     }
-                    
-                    if (headerRow !== -1 && currentDate && colMap.group !== undefined) {
+
+                    // Рядок даних
+                    if (currentDate && colMap.group !== undefined && colMap.subject !== undefined) {
                         let group = String(row[colMap.group] || '').trim();
                         if (group) lastGroup = group;
                         else group = lastGroup;
-                        
-                        if (!group) continue;
-                        if (!group.toLowerCase().includes(GROUP_NAME.toLowerCase())) continue;
-                        
-                        const subject = colMap.subject !== undefined ? String(row[colMap.subject] || '').trim() : '';
-                        if (!subject) continue;
-                        
-                        result.push({
+
+                        if (!group) {
+                            console.log(`[Парсер] Рядок ${r}: група порожня — пропуск`);
+                            continue;
+                        }
+
+                        if (!group.toLowerCase().includes(GROUP_NAME.toLowerCase())) {
+                            console.log(`[Парсер] Рядок ${r}: група "${group}" ≠ "${GROUP_NAME}" — пропуск`);
+                            continue;
+                        }
+
+                        const subject = String(row[colMap.subject] || '').trim();
+                        if (!subject) {
+                            console.log(`[Парсер] Рядок ${r}: предмет порожній — пропуск`);
+                            continue;
+                        }
+
+                        const item = {
                             date: currentDate,
                             group: group,
                             pair: colMap.pair !== undefined ? String(row[colMap.pair] || '').trim() : '',
@@ -1078,12 +610,14 @@
                             subject: subject,
                             audit: colMap.audit !== undefined ? String(row[colMap.audit] || '').trim() : '',
                             teacher: colMap.teacher !== undefined ? String(row[colMap.teacher] || '').trim() : ''
-                        });
+                        };
+                        console.log(`[Парсер] ✓ Знайдено заміну:`, item);
+                        result.push(item);
                     }
                 }
                 return result;
             }
-            
+
             function renderReplacements(replacements) {
                 let html = '';
                 replacements.forEach(r => {
@@ -1102,110 +636,68 @@
                 });
                 replacementListEl.innerHTML = html;
             }
-            
+
             function showNoReplacements() {
                 replacementListEl.innerHTML = '<span class="no-replacements">Заміни відсутні</span>';
             }
-            
-            /**
-             * Підсвічує ТІЛЬКИ точну клітинку [пара][день] з заміни.
-             * Без fallback-пошуку по всіх днях.
-             */
+
             function highlightSchedule(replacements) {
                 const scheduleRows = document.querySelectorAll('.text-schedule-table tbody tr');
-                console.log('[Заміни] Рядків у розкладі:', scheduleRows.length, '| Замін:', replacements.length);
-                
-                // Скидаємо попередні підсвічування
                 document.querySelectorAll('.text-schedule-table td.replacement-highlight').forEach(c => {
                     c.classList.remove('replacement-highlight');
                 });
-                
-                // Для діагностики — які заголовки в колонках
-                const ths = document.querySelectorAll('.text-schedule-table thead th');
-                console.log('[Заміни] Заголовки колонок:', Array.from(ths).map(t => t.textContent.trim()));
-                
-                replacements.forEach((r, idx) => {
+
+                replacements.forEach(r => {
                     const dayCol = getDayColumnFromDate(r.date);
                     const pairMatch = String(r.pair || '').match(/\d+/);
-                    const pairNum = pairMatch ? parseInt(pairMatch[0], 10) : null;
-                    
-                    console.log(`[Заміни] #${idx + 1}: дата=${r.date} → dayCol=${dayCol} | пара=${r.pair} → pairNum=${pairNum} | предмет=${r.subject}`);
-                    
-                    if (dayCol === -1) {
-                        console.warn('  ↳ день тижня не визначено (вихідний або погана дата)');
-                        return;
-                    }
-                    if (!pairNum) {
-                        console.warn('  ↳ немає номера пари');
-                        return;
-                    }
-                    if (pairNum < 1 || pairNum > scheduleRows.length) {
-                        console.warn('  ↳ пара поза діапазоном');
-                        return;
-                    }
-                    
-                    const row = scheduleRows[pairNum - 1];
-                    const cell = row.cells[dayCol];
-                    if (!cell) {
-                        console.warn('  ↳ клітинку не знайдено');
-                        return;
-                    }
-                    
+                    if (dayCol === -1 || !pairMatch) return;
+                    const pairNum = parseInt(pairMatch[0], 10);
+                    if (pairNum < 1 || pairNum > scheduleRows.length) return;
+                    const cell = scheduleRows[pairNum - 1].cells[dayCol];
+                    if (!cell) return;
                     cell.classList.add('replacement-highlight');
-                    console.log('  ↳ підсвічено:', cell.textContent.trim());
-                    
-                    // Якщо клітинка порожня («- - -») — показуємо предмет заміни
                     const cellText = cell.textContent.trim();
-                    if ((cellText === '- - -' || cellText.includes('- - -')) && r.subject) {
+                    if (cellText.includes('- - -') && r.subject) {
                         cell.innerHTML = `<div class="replacement-subject-text">${escapeHtml(r.subject)}</div>`;
                     }
                 });
             }
-            
+
             function escapeHtml(str) {
-                return String(str).replace(/[&<>"']/g, function(m) {
-                    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m];
-                });
+                return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
             }
-            
+
             async function loadReplacements() {
                 try {
                     const response = await fetch(buildSheetUrl(), { cache: 'no-store' });
                     if (!response.ok) throw new Error('HTTP ' + response.status);
                     const jsonText = await response.text();
                     const data = parseFeed(jsonText);
-                    
                     console.log('[Заміни] Рядків отримано з таблиці:', data.length);
-                    
-                    if (data.length < 2) {
-                        showNoReplacements();
-                        return;
-                    }
-                    
+
+                    if (data.length < 2) { showNoReplacements(); return; }
+
                     const allReplacements = parseReplacementsData(data);
-                    console.log('[Заміни] Розпізнано замін для', GROUP_NAME, ':', allReplacements.length, allReplacements);
-                    
+                    console.log(`[Заміни] Розпізнано замін для ${GROUP_NAME}:`, allReplacements.length, allReplacements);
+
                     allReplacements.sort((a, b) => {
                         const da = a.date.split('.').map(Number);
                         const db = b.date.split('.').map(Number);
-                        const dateDiff = new Date(da[2], da[1] - 1, da[0]) - new Date(db[2], db[1] - 1, db[0]);
+                        const dateDiff = new Date(da[2], da[1]-1, da[0]) - new Date(db[2], db[1]-1, db[0]);
                         if (dateDiff !== 0) return dateDiff;
                         return (parseInt(a.pair, 10) || 0) - (parseInt(b.pair, 10) || 0);
                     });
-                    
-                    if (allReplacements.length === 0) {
-                        showNoReplacements();
-                        return;
-                    }
-                    
+
+                    if (allReplacements.length === 0) { showNoReplacements(); return; }
+
                     renderReplacements(allReplacements);
                     highlightSchedule(allReplacements);
                 } catch (err) {
                     console.error('[Заміни] Помилка:', err);
-                    replacementListEl.innerHTML = '<span class="no-replacements">Не вдалося завантажити дані про заміни: ' + escapeHtml(err.message) + '</span>';
+                    replacementListEl.innerHTML = '<span class="no-replacements">Не вдалося завантажити дані: ' + escapeHtml(err.message) + '</span>';
                 }
             }
-            
+
             loadReplacements();
         });
     </script>
