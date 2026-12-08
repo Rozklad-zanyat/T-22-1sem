@@ -533,90 +533,142 @@
              * Заголовок оновлюється, тільки якщо в блоці є новий рядок «Група | Освітній компонент | …».
              */
             function parseReplacementsData(data) {
-                const result = [];
-                let currentDate = '';
-                let colMap = {};
-                let lastGroup = '';
-                let blocksFound = 0;
+    const result = [];
+    let currentDate = '';
+    let colMap = {};
+    let lastGroup = '';
 
-                for (let r = 0; r < data.length; r++) {
-                    const row = data[r] || [];
-                    if (row.length === 0) continue;
-                    const first = String(row[0] || '').trim().toLowerCase();
+    // ===== DEBUG: сирі перші 6 рядків =====
+    console.log('=== RAW DATA (first 6 rows) ===');
+    for (let i = 0; i < Math.min(6, data.length); i++) {
+        console.log(`data[${i}]:`, JSON.stringify(data[i]));
+    }
+    console.log('================================');
 
-                    // Блок «Дата …»
-                    if (first === 'дата' || first.startsWith('дата ')) {
-                        let dateStr = String(row[1] || '').trim();
-                        if (!/\d/.test(dateStr)) dateStr = String(row[0] || '').trim();
-                        currentDate = normalizeDate(dateStr);
-                        lastGroup = '';
-                        blocksFound++;
-                        console.log(`[Парсер] Блок #${blocksFound}: дата = ${currentDate}`);
-                        continue;
-                    }
+    for (let r = 0; r < data.length; r++) {
+        const row = data[r] || [];
+        if (row.length === 0) continue;
 
-                    // Рядок-заголовок «Група | … | Освітній компонент | Аудит | Викладач»
-                    const rowStr = row.map(c => String(c || '').toLowerCase()).join('|');
-                    if (first.includes('група') &&
-                        (rowStr.includes('освітн') || rowStr.includes('предмет') || rowStr.includes('компонент'))) {
-                        colMap = {};
-                        for (let c = 0; c < row.length; c++) {
-                            const h = String(row[c] || '').toLowerCase().trim();
-                            if (!h) continue;
-                            if (h.includes('група')) colMap.group = c;
-                            else if (h.includes('освітн') || h.includes('компонент') || h.includes('предмет') || h.includes('дисциплін')) colMap.subject = c;
-                            else if (h.includes('аудит') || h.includes('каб')) colMap.audit = c;
-                            else if (h.includes('викладач') || h.includes('піб')) colMap.teacher = c;
-                            else if (h.includes('пара') || h === '№' || h.includes('номер')) colMap.pair = c;
-                            else if (h.includes('час')) colMap.time = c;
-                        }
-                        // Порожня колонка між «Група» і «Освітній компонент» = «Пара»
-                        if (colMap.pair === undefined &&
-                            colMap.group !== undefined && colMap.subject !== undefined &&
-                            (colMap.subject - colMap.group === 2)) {
-                            colMap.pair = colMap.group + 1;
-                        }
-                        console.log('[Парсер] Заголовок колонок:', colMap);
-                        continue;
-                    }
+        const first = String(row[0] || '').trim().toLowerCase();
+        const rowStr = row.map(c => String(c || '').toLowerCase()).join('|');
 
-                    // Рядок даних
-                    if (currentDate && colMap.group !== undefined && colMap.subject !== undefined) {
-                        let group = String(row[colMap.group] || '').trim();
-                        if (group) lastGroup = group;
-                        else group = lastGroup;
+        console.log(`[Парсер] Рядок ${r}: first="${first}" | row="${rowStr.substring(0, 120)}"`);
 
-                        if (!group) {
-                            console.log(`[Парсер] Рядок ${r}: група порожня — пропуск`);
-                            continue;
-                        }
+        // --- Блок «Дата …» ---
+        if (first === 'дата' || first.startsWith('дата ')) {
+            let dateStr = String(row[1] || '').trim();
+            if (!/\d/.test(dateStr)) dateStr = String(row[0] || '').trim();
+            currentDate = normalizeDate(dateStr);
+            lastGroup = '';
+            console.log(`[Парсер] ▶ Новий блок: дата = ${currentDate}`);
+            continue;
+        }
 
-                        if (!group.toLowerCase().includes(GROUP_NAME.toLowerCase())) {
-                            console.log(`[Парсер] Рядок ${r}: група "${group}" ≠ "${GROUP_NAME}" — пропуск`);
-                            continue;
-                        }
+        // --- Рядок-заголовок: широкі анкори ---
+        if (colMap.group === undefined) {
+            const nonEmptyCount = row.filter(c => String(c || '').trim() !== '').length;
+            const hasGroupAnchor = first.startsWith('гр') || first.includes('груп');
+            const hasHeaderAnchor =
+                rowStr.includes('викладач') || rowStr.includes('піб') ||
+                rowStr.includes('аудит') || rowStr.includes('компонент') ||
+                rowStr.includes('пара') || rowStr.includes('предмет') ||
+                rowStr.includes('дисциплін');
 
-                        const subject = String(row[colMap.subject] || '').trim();
-                        if (!subject) {
-                            console.log(`[Парсер] Рядок ${r}: предмет порожній — пропуск`);
-                            continue;
-                        }
-
-                        const item = {
-                            date: currentDate,
-                            group: group,
-                            pair: colMap.pair !== undefined ? String(row[colMap.pair] || '').trim() : '',
-                            time: colMap.time !== undefined ? String(row[colMap.time] || '').trim() : '',
-                            subject: subject,
-                            audit: colMap.audit !== undefined ? String(row[colMap.audit] || '').trim() : '',
-                            teacher: colMap.teacher !== undefined ? String(row[colMap.teacher] || '').trim() : ''
-                        };
-                        console.log(`[Парсер] ✓ Знайдено заміну:`, item);
-                        result.push(item);
-                    }
+            if (hasGroupAnchor && hasHeaderAnchor && nonEmptyCount >= 3) {
+                colMap = {};
+                for (let c = 0; c < row.length; c++) {
+                    const h = String(row[c] || '').toLowerCase().trim();
+                    if (!h) continue;
+                    if (h.startsWith('гр') || h.includes('груп')) colMap.group = c;
+                    else if (h.includes('осв') || h.includes('компонент') || h.includes('предмет') ||
+                             h.includes('дисциплін') || h.includes('назв')) colMap.subject = c;
+                    else if (h.includes('аудит') || h.includes('каб') || h === 'ауд' || h === 'ауд.') colMap.audit = c;
+                    else if (h.includes('викладач') || h.includes('піб') || h.includes('викл')) colMap.teacher = c;
+                    else if (h.includes('пара') || h === '№' || h.includes('номер')) colMap.pair = c;
+                    else if (h.includes('час')) colMap.time = c;
                 }
-                return result;
+                if (colMap.pair === undefined && colMap.group !== undefined && colMap.subject !== undefined &&
+                    colMap.subject - colMap.group === 2) {
+                    colMap.pair = colMap.group + 1;
+                }
+                console.log('[Парсер] ▶ Заголовок знайдено:', colMap);
+                continue;
             }
+
+            // --- Auto-map fallback: рядок з Т-22 без заголовка ---
+            if (currentDate) {
+                const groupColIdx = row.findIndex(c => {
+                    const s = String(c || '').toLowerCase().trim();
+                    return s.includes('т-22') || s.includes('t-22');
+                });
+                if (groupColIdx !== -1 && row.length >= 3) {
+                    colMap = {
+                        group: groupColIdx,
+                        pair: groupColIdx + 1,
+                        subject: groupColIdx + 2,
+                        audit: groupColIdx + 3,
+                        teacher: groupColIdx + 4
+                    };
+                    console.log('[Парсер] ▶ Auto-mapped columns from data row:', colMap);
+                }
+            }
+        }
+
+        // --- Рядок даних ---
+        if (currentDate && colMap.group !== undefined && colMap.subject !== undefined) {
+            let group = String(row[colMap.group] || '').trim();
+            if (group) lastGroup = group;
+            else group = lastGroup;
+
+            if (!group) continue;
+            if (!group.toLowerCase().includes(GROUP_NAME.toLowerCase())) {
+                console.log(`[Парсер] Рядок ${r}: група "${group}" ≠ ${GROUP_NAME} — пропуск`);
+                continue;
+            }
+
+            const subject = String(row[colMap.subject] || '').trim();
+            if (!subject) continue;
+
+            const item = {
+                date: currentDate,
+                group: group,
+                pair: colMap.pair !== undefined ? String(row[colMap.pair] || '').trim() : '',
+                time: colMap.time !== undefined ? String(row[colMap.time] || '').trim() : '',
+                subject: subject,
+                audit: colMap.audit !== undefined ? String(row[colMap.audit] || '').trim() : '',
+                teacher: colMap.teacher !== undefined ? String(row[colMap.teacher] || '').trim() : ''
+            };
+            console.log(`[Парсер] ▶ ✓ Знайдено заміну:`, item);
+            result.push(item);
+        }
+    }
+
+    // --- Ультра-агресивний fallback, якщо нічого не знайдено ---
+    if (result.length === 0 && data.length > 0) {
+        console.warn('[Парсер] Стандартний парсинг не дав результатів. Агресивний fallback...');
+        for (let r = 0; r < data.length; r++) {
+            const row = data[r] || [];
+            const groupColIdx = row.findIndex(c => String(c || '').toLowerCase().includes('т-22'));
+            if (groupColIdx === -1) continue;
+            const pair = String(row[groupColIdx + 1] || '').trim();
+            const subject = String(row[groupColIdx + 2] || '').trim();
+            if (!subject) continue;
+            const date = currentDate || todayString();
+            result.push({
+                date: date,
+                group: 'Т-22',
+                pair: pair,
+                time: '',
+                subject: subject,
+                audit: String(row[groupColIdx + 3] || '').trim(),
+                teacher: String(row[groupColIdx + 4] || '').trim()
+            });
+            console.log(`[Парсер-fallback] ✓ Рядок ${r}:`, result[result.length - 1]);
+        }
+    }
+
+    return result;
+}
 
             function renderReplacements(replacements) {
                 let html = '';
