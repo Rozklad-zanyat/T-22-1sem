@@ -338,10 +338,9 @@
             letter-spacing: 0.3px;
         }
         
-        /* Текст предмета заміни у порожній клітинці */
         .replacement-subject-text {
             color: #c62828;
-            font-weight: 600;
+            font-weight: 700;
             font-size: 0.85rem;
             line-height: 1.3;
         }
@@ -457,7 +456,6 @@
             <p class="subtitle">1 семестр 2026-2027</p>
         </header>
         
-        <!-- 1. Розклад занять -->
         <section class="section">
             <h2 class="section-title"><i class="fas fa-table"></i> Розклад занять у 1 семестрі</h2>
             
@@ -532,7 +530,6 @@
             </p>
         </section>
         
-        <!-- 2. Блок перевірки замін -->
         <div id="replacement-section">
             <div class="note-title">
                 <i class="fas fa-exclamation-circle" style="color: #FF0000;"></i>
@@ -551,7 +548,6 @@
             </div>
         </div>
         
-        <!-- 3. Курси ClassRoom та відео зустрічі -->
         <section class="section">
             <h2 class="section-title"><i class="fas fa-book"></i> Курси ClassRoom та відео зустрічі</h2>
             
@@ -833,7 +829,6 @@
             </div>
         </section>
         
-        <!-- 4. Графік освітнього процесу -->
         <section class="section">
             <h2 class="section-title"><i class="fas fa-calendar-alt"></i> Графік освітнього процесу</h2>
             
@@ -877,7 +872,6 @@
             </div>
         </section>
         
-        <!-- 5. Розподіл тижнів -->
         <section class="section">
             <h2 class="section-title"><i class="fas fa-calendar-week"></i> Розподіл тижнів</h2>
             
@@ -910,7 +904,7 @@
     <script>
         document.addEventListener('DOMContentLoaded', function() {
             // ============================================================
-            //  ВИЗНАЧЕННЯ ПОТОЧНОГО ТИЖНЯ (НАД / ПІД РИСКОЮ)
+            //  ВИЗНАЧЕННЯ ПОТОЧНОГО ТИЖНЯ
             // ============================================================
             const today = new Date();
             const weekCells = document.querySelectorAll('.weeks-table td');
@@ -954,7 +948,7 @@
             }
             
             // ============================================================
-            //  ПЛАВНА ПРОКРУТКА ДО СЕКЦІЙ
+            //  ПЛАВНА ПРОКРУТКА
             // ============================================================
             document.querySelectorAll('.section-title').forEach(title => {
                 title.style.cursor = 'pointer';
@@ -964,13 +958,17 @@
             });
             
             // ============================================================
-            //  ПЕРЕВІРКА ЗАМІН З GOOGLE-ТАБЛИЦІ
+            //  ПЕРЕВІРКА ЗАМІН
             // ============================================================
             const SHEET_ID = '1QIn-Hnj49b32rjwrMaay_TRu-UQjA6YTb9Um2lzmUOk';
-            const SHEET_JSON_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=0`;
             const GROUP_NAME = 'Т-22';
             
             const replacementListEl = document.getElementById('replacement-list');
+            
+            // Кеш-бастинг — щоб кожне завантаження давало свіжі дані
+            function buildSheetUrl() {
+                return `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=0&t=${Date.now()}`;
+            }
             
             function normalizeDate(str) {
                 if (!str) return '';
@@ -983,10 +981,6 @@
                 return `${String(day).padStart(2, '0')}.${String(month).padStart(2, '0')}.${year}`;
             }
             
-            /**
-             * Повертає індекс колонки розкладу (1=Пн, 2=Вт, 3=Ср, 4=Чт, 5=Пт)
-             * для вказаної дати у форматі dd.mm.yyyy. Або -1, якщо дата на вихідний.
-             */
             function getDayColumnFromDate(dateStr) {
                 if (!dateStr) return -1;
                 const parts = String(dateStr).match(/(\d{1,2})[./-](\d{1,2})[./-](\d{2,4})/);
@@ -1023,9 +1017,6 @@
                 return [headers, ...rows];
             }
             
-            /**
-             * Розбирає блокову структуру таблиці замін.
-             */
             function parseReplacementsData(data) {
                 const result = [];
                 let currentDate = '';
@@ -1037,7 +1028,6 @@
                     const row = data[r] || [];
                     const first = String(row[0] || '').trim().toLowerCase();
                     
-                    // Блок «Дата ...»
                     if (first === 'дата' || first.startsWith('дата')) {
                         let dateStr = String(row[1] || '').trim();
                         if (!/\d/.test(dateStr)) dateStr = String(row[0] || '').trim();
@@ -1048,7 +1038,6 @@
                         continue;
                     }
                     
-                    // Блок «Група | ... | Освітній компонент | ...»
                     if (first.includes('група') && headerRow === -1) {
                         colMap = {};
                         for (let c = 0; c < row.length; c++) {
@@ -1070,7 +1059,6 @@
                         continue;
                     }
                     
-                    // Рядок даних
                     if (headerRow !== -1 && currentDate && colMap.group !== undefined) {
                         let group = String(row[colMap.group] || '').trim();
                         if (group) lastGroup = group;
@@ -1096,35 +1084,21 @@
                 return result;
             }
             
-            /**
-             * Відображення замін у рядок.
-             */
             function renderReplacements(replacements) {
                 let html = '';
                 replacements.forEach(r => {
                     const parts = [];
-                    if (r.date) {
-                        parts.push(`<div class="repl-date"><i class="fas fa-calendar-day"></i> ${escapeHtml(r.date)}</div>`);
-                    }
+                    if (r.date) parts.push(`<div class="repl-date"><i class="fas fa-calendar-day"></i> ${escapeHtml(r.date)}</div>`);
                     if (r.pair || r.time) {
                         let pairText = '';
                         if (r.pair) pairText += `${escapeHtml(r.pair)} пара`;
                         if (r.time) pairText += `${r.pair ? ' (' : ''}${escapeHtml(r.time)}${r.pair ? ')' : ''}`;
                         parts.push(`<div class="repl-pair">${pairText}</div>`);
                     }
-                    if (r.subject) {
-                        parts.push(`<div class="repl-subject">${escapeHtml(r.subject)}</div>`);
-                    }
-                    if (r.audit) {
-                        parts.push(`<div class="repl-teacher"><i class="fas fa-door-open"></i> ${escapeHtml(r.audit)}</div>`);
-                    }
-                    if (r.teacher) {
-                        parts.push(`<div class="repl-teacher"><i class="fas fa-user"></i> ${escapeHtml(r.teacher)}</div>`);
-                    }
-                    
-                    if (parts.length > 0) {
-                        html += `<div class="replacement-item">${parts.join('')}</div>`;
-                    }
+                    if (r.subject) parts.push(`<div class="repl-subject">${escapeHtml(r.subject)}</div>`);
+                    if (r.audit) parts.push(`<div class="repl-teacher"><i class="fas fa-door-open"></i> ${escapeHtml(r.audit)}</div>`);
+                    if (r.teacher) parts.push(`<div class="repl-teacher"><i class="fas fa-user"></i> ${escapeHtml(r.teacher)}</div>`);
+                    if (parts.length > 0) html += `<div class="replacement-item">${parts.join('')}</div>`;
                 });
                 replacementListEl.innerHTML = html;
             }
@@ -1134,37 +1108,55 @@
             }
             
             /**
-             * Підсвічує клітинки розкладу, що відповідають замінам.
-             * Підсвічується ЛИШЕ точна клітинка [пара][день] — без пошуку
-             * за назвою предмета по всіх днях (це давало хибні підсвічування).
-             * Якщо клітинка порожня («- - -») — показуємо назву предмета заміни.
+             * Підсвічує ТІЛЬКИ точну клітинку [пара][день] з заміни.
+             * Без fallback-пошуку по всіх днях.
              */
             function highlightSchedule(replacements) {
                 const scheduleRows = document.querySelectorAll('.text-schedule-table tbody tr');
+                console.log('[Заміни] Рядків у розкладі:', scheduleRows.length, '| Замін:', replacements.length);
                 
-                // Скидаємо попередні підсвічування (про всяк випадок)
+                // Скидаємо попередні підсвічування
                 document.querySelectorAll('.text-schedule-table td.replacement-highlight').forEach(c => {
                     c.classList.remove('replacement-highlight');
                 });
                 
-                replacements.forEach(r => {
+                // Для діагностики — які заголовки в колонках
+                const ths = document.querySelectorAll('.text-schedule-table thead th');
+                console.log('[Заміни] Заголовки колонок:', Array.from(ths).map(t => t.textContent.trim()));
+                
+                replacements.forEach((r, idx) => {
                     const dayCol = getDayColumnFromDate(r.date);
-                    if (dayCol === -1) return;
-                    
                     const pairMatch = String(r.pair || '').match(/\d+/);
-                    if (!pairMatch) return;
+                    const pairNum = pairMatch ? parseInt(pairMatch[0], 10) : null;
                     
-                    const pairNum = parseInt(pairMatch[0], 10);
-                    if (pairNum < 1 || pairNum > scheduleRows.length) return;
+                    console.log(`[Заміни] #${idx + 1}: дата=${r.date} → dayCol=${dayCol} | пара=${r.pair} → pairNum=${pairNum} | предмет=${r.subject}`);
                     
-                    const cell = scheduleRows[pairNum - 1].cells[dayCol];
-                    if (!cell) return;
+                    if (dayCol === -1) {
+                        console.warn('  ↳ день тижня не визначено (вихідний або погана дата)');
+                        return;
+                    }
+                    if (!pairNum) {
+                        console.warn('  ↳ немає номера пари');
+                        return;
+                    }
+                    if (pairNum < 1 || pairNum > scheduleRows.length) {
+                        console.warn('  ↳ пара поза діапазоном');
+                        return;
+                    }
+                    
+                    const row = scheduleRows[pairNum - 1];
+                    const cell = row.cells[dayCol];
+                    if (!cell) {
+                        console.warn('  ↳ клітинку не знайдено');
+                        return;
+                    }
                     
                     cell.classList.add('replacement-highlight');
+                    console.log('  ↳ підсвічено:', cell.textContent.trim());
                     
-                    // Якщо клітинка була порожньою («- - -») — показуємо предмет заміни
+                    // Якщо клітинка порожня («- - -») — показуємо предмет заміни
                     const cellText = cell.textContent.trim();
-                    if (cellText === '- - -' && r.subject) {
+                    if ((cellText === '- - -' || cellText.includes('- - -')) && r.subject) {
                         cell.innerHTML = `<div class="replacement-subject-text">${escapeHtml(r.subject)}</div>`;
                     }
                 });
@@ -1178,10 +1170,12 @@
             
             async function loadReplacements() {
                 try {
-                    const response = await fetch(SHEET_JSON_URL);
+                    const response = await fetch(buildSheetUrl(), { cache: 'no-store' });
                     if (!response.ok) throw new Error('HTTP ' + response.status);
                     const jsonText = await response.text();
                     const data = parseFeed(jsonText);
+                    
+                    console.log('[Заміни] Рядків отримано з таблиці:', data.length);
                     
                     if (data.length < 2) {
                         showNoReplacements();
@@ -1189,8 +1183,8 @@
                     }
                     
                     const allReplacements = parseReplacementsData(data);
+                    console.log('[Заміни] Розпізнано замін для', GROUP_NAME, ':', allReplacements.length, allReplacements);
                     
-                    // Сортуємо за датою, а потім за номером пари
                     allReplacements.sort((a, b) => {
                         const da = a.date.split('.').map(Number);
                         const db = b.date.split('.').map(Number);
@@ -1207,7 +1201,7 @@
                     renderReplacements(allReplacements);
                     highlightSchedule(allReplacements);
                 } catch (err) {
-                    console.error('Помилка завантаження замін:', err);
+                    console.error('[Заміни] Помилка:', err);
                     replacementListEl.innerHTML = '<span class="no-replacements">Не вдалося завантажити дані про заміни: ' + escapeHtml(err.message) + '</span>';
                 }
             }
