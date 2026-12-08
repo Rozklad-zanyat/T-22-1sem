@@ -280,7 +280,6 @@
         
         #replacement-list { font-size: 0.9rem; color: var(--text-medium); line-height: 1.6; }
         
-        /* Заміни: рядкове розташування */
         .replacement-item {
             background: var(--danger-bg);
             border-left: 4px solid var(--danger);
@@ -337,6 +336,14 @@
             border-radius: 4px;
             text-transform: uppercase;
             letter-spacing: 0.3px;
+        }
+        
+        /* Текст предмета заміни у порожній клітинці */
+        .replacement-subject-text {
+            color: #c62828;
+            font-weight: 600;
+            font-size: 0.85rem;
+            line-height: 1.3;
         }
         
         footer {
@@ -958,10 +965,6 @@
             
             // ============================================================
             //  ПЕРЕВІРКА ЗАМІН З GOOGLE-ТАБЛИЦІ
-            //  Блокова структура:
-            //    [Дата] [26.11.2026] [четвер] [Тиждень НАД рискою]
-            //    [Група] [ (порожньо = Пара) ] [Освітній компонент] [Аудит] [Викладач]
-            //    [Т-22] [1] [Вища математика] [301] [Петренко]
             // ============================================================
             const SHEET_ID = '1QIn-Hnj49b32rjwrMaay_TRu-UQjA6YTb9Um2lzmUOk';
             const SHEET_JSON_URL = `https://docs.google.com/spreadsheets/d/${SHEET_ID}/gviz/tq?tqx=out:json&gid=0`;
@@ -1131,38 +1134,38 @@
             }
             
             /**
-             * Підсвічує клітинки розкладу, що відповідають замінам
-             * (за днем тижня з дати + номером пари).
+             * Підсвічує клітинки розкладу, що відповідають замінам.
+             * Підсвічується ЛИШЕ точна клітинка [пара][день] — без пошуку
+             * за назвою предмета по всіх днях (це давало хибні підсвічування).
+             * Якщо клітинка порожня («- - -») — показуємо назву предмета заміни.
              */
             function highlightSchedule(replacements) {
                 const scheduleRows = document.querySelectorAll('.text-schedule-table tbody tr');
+                
+                // Скидаємо попередні підсвічування (про всяк випадок)
+                document.querySelectorAll('.text-schedule-table td.replacement-highlight').forEach(c => {
+                    c.classList.remove('replacement-highlight');
+                });
                 
                 replacements.forEach(r => {
                     const dayCol = getDayColumnFromDate(r.date);
                     if (dayCol === -1) return;
                     
                     const pairMatch = String(r.pair || '').match(/\d+/);
-                    if (pairMatch) {
-                        const pairNum = parseInt(pairMatch[0], 10);
-                        if (pairNum >= 1 && pairNum <= scheduleRows.length) {
-                            const cell = scheduleRows[pairNum - 1].cells[dayCol];
-                            if (cell && !cell.textContent.trim().includes('- - -')) {
-                                cell.classList.add('replacement-highlight');
-                                return;
-                            }
-                        }
-                    }
+                    if (!pairMatch) return;
                     
-                    if (r.subject) {
-                        const subjectLower = r.subject.toLowerCase().replace(/\s+/g, ' ').trim();
-                        document.querySelectorAll('.text-schedule-table td').forEach(cell => {
-                            if (cell.cellIndex === 0) return;
-                            const cellText = cell.textContent.toLowerCase().replace(/\s+/g, ' ').trim();
-                            if (!cellText || cellText.includes('- - -')) return;
-                            if (cellText.includes(subjectLower) || subjectLower.includes(cellText)) {
-                                cell.classList.add('replacement-highlight');
-                            }
-                        });
+                    const pairNum = parseInt(pairMatch[0], 10);
+                    if (pairNum < 1 || pairNum > scheduleRows.length) return;
+                    
+                    const cell = scheduleRows[pairNum - 1].cells[dayCol];
+                    if (!cell) return;
+                    
+                    cell.classList.add('replacement-highlight');
+                    
+                    // Якщо клітинка була порожньою («- - -») — показуємо предмет заміни
+                    const cellText = cell.textContent.trim();
+                    if (cellText === '- - -' && r.subject) {
+                        cell.innerHTML = `<div class="replacement-subject-text">${escapeHtml(r.subject)}</div>`;
                     }
                 });
             }
